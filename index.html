@@ -7,5 +7,31 @@
 </head>
 <body>
 
+<div class="clock-container">
+    <div class="clock">
+        <div class="hand hour"></div>
+        <div class="hand minute"></div>
+        <div class="hand second"></div>
+        <div class="center"></div>
+    </div>
+
+    <div class="digital-clock" id="digitalClock">
+        00:00:00
+    </div>
+</div>
+
+<button id="saveTime">Save Time</button>
+<p id="savedOutput"></p>
+
+<div id="memeBox">
+<img id="meme" src="./img/image 2.jpg" alt="time meme">
+<p class="fun-text"> "Time waits for no one… except Doc Brown."</p>
+</div>
+
+<script src="./js/model.time.js"></script>
+<script src="./js/view.analagoue.js"></script>
+<script src="./js/view.digital.js"></script>
+<script src="./js/controller.js"></script>
+
 </body>
 </html>

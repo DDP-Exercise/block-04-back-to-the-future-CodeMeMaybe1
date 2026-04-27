@@ -35,3 +35,48 @@
 
 // HINT:
 // setInterval(functionName, 1000); will call functionName() every 1000 miliseconds.
+
+//update both clocks
+function updateClocks() {
+    const NOW = getCurrentTime();
+
+    updateAnalogClock(NOW);
+    updateDigitalClock(NOW);
+}
+
+// update clocks every second
+setInterval(updateClocks, 1000);
+
+// start clock
+updateClocks();
+
+// get button
+const SAVE_BUTTON = document.getElementById("saveTime");
+const OUTPUT = document.getElementById("savedOutput");
+const MEME_BOX = document.getElementById("memeBox");
+
+// click event
+SAVE_BUTTON.addEventListener("click", function () {
+    const NOW = getCurrentTime();
+
+    const TIME_STRING = NOW.toLocaleTimeString();
+
+    localStorage.setItem("savedTime", TIME_STRING);
+
+    OUTPUT.textContent = "Saved: " + TIME_STRING;
+
+    // show meme + text
+    MEME_BOX.style.display = "block";
+
+    // hide after 4,5 seconds
+    setTimeout(function () {
+        MEME_BOX.style.display = "none";
+    }, 4500);
+});
+
+// to see save time
+const SAVED_TIME = localStorage.getItem("savedTime");
+
+if (SAVED_TIME) {
+    console.log("saved time:", SAVED_TIME);
+}
