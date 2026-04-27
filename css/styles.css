@@ -1,3 +1,13 @@
+:root {
+    --pink: #ff00cc;
+    --pink-transparent: rgba(242, 7, 251, 0.6);
+    --pink-glow: rgba(242, 7, 251, 0.8);
+    --purple-transparent: rgba(201, 135, 205, 0.43);
+    --black: #090909;
+    --dark-gray: #2f2f34;
+    --white: white;
+}
+
 body{
     background-image: url('../img/BTTFII.webp');
     background-repeat: no-repeat;
@@ -7,4 +17,117 @@ body{
     height: 100vh;
     padding: 0;
     margin: 0;
+}
+
+.clock-container{
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    position:absolute;
+    left: 50px;
+    top: 220px;
+}
+
+.clock {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border: 3px solid var(--pink);
+    border-radius: 50%;
+    background: var(--purple-transparent);
+    box-shadow:
+            0 0 10px var(--pink),
+            0 0 20px var(--pink),
+            0 0 40px var(--pink);
+}
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(0deg);
+    border-radius: 10px;
+}
+
+.hour {
+    width: 8px;
+    height: 70px;
+    background: var(--dark-gray);
+}
+
+.minute {
+    width: 6px;
+    height: 100px;
+    background: var(--black);
+}
+
+.second {
+    width: 2px;
+    height: 110px;
+    background: var(--pink);
+    box-shadow: 0 0 10px var(--pink);
+}
+
+.center {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: var(--black);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.digital-clock {
+    font-size: 40px;
+    font-family: monospace;
+    background: rgba(0, 0, 0, 0.4);
+    color: var(--pink);
+    text-shadow: 0 0 10px var(--pink);
+    padding: 20px;
+    border-radius: 10px;
+    width: fit-content;
+}
+
+#saveTime {
+    margin-left: 50px;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: var(--pink);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#savedOutput {
+    color: var(--pink);
+    text-shadow: 0 0 8px var(--pink);
+    margin-left: 50px;
+    margin-top: 10px;
+    font-family: monospace;
+}
+
+#memeBox {
+    position: fixed;
+    right: 10px;
+    bottom: 30px;
+    display: none;
+    text-align: center;
+}
+
+#meme {
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px var(--pink-glow);
+}
+
+.fun-text {
+    color: var(--white);
+    margin-top: 8px;
+    font-size: 14px;
+    font-style: italic;
+    font-family: monospace;
 }
